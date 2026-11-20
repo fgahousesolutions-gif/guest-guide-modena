@@ -166,41 +166,6 @@
       color: var(--muted);
     }
 
-    .luggage-card {
-      margin-top: 8px;
-      border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      background: #eff6ff;
-      padding: 18px;
-    }
-
-    .luggage-title {
-      margin: 0 0 8px;
-      color: #0f172a;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .luggage-text {
-      margin: 0 0 14px;
-      color: #334155;
-      font-size: 15px;
-    }
-
-    .promo-code {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
-      color: #0f172a;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
     .accordion {
       display: grid;
       gap: 12px;
@@ -376,6 +341,60 @@
       color: var(--muted);
     }
 
+    .climate-card {
+      border: 2px solid #0284c7;
+      background: linear-gradient(145deg, #f0f9ff, #fff 65%);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .climate-card > summary {
+      list-style: none;
+      padding: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .climate-card > summary::-webkit-details-marker { display: none; }
+    .climate-icon { font-size: 32px; line-height: 1; }
+    .climate-head { flex: 1; }
+    .climate-head strong { display: block; font-size: 22px; color: #0c4a6e; }
+    .climate-head small { display: block; font-size: 14px; color: #475569; margin-top: 3px; }
+    .climate-chevron { font-size: 25px; color: #0369a1; }
+    .climate-card[open] .climate-chevron { transform: rotate(180deg); }
+    .climate-content { padding: 0 22px 22px; }
+    .climate-season-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .climate-season { border-radius: 14px; padding: 18px; background: white; border: 1px solid #cbd5e1; }
+    .climate-winter { border-top: 5px solid #f97316; }
+    .climate-summer { border-top: 5px solid #0284c7; }
+    .climate-season h3 { font-size: 20px; margin-bottom: 10px; }
+    .climate-season ol { padding-left: 22px; margin: 0; }
+    .climate-season li { margin: 0 0 9px; }
+    .climate-season li:last-child { margin-bottom: 0; }
+    .climate-tip { margin: 14px 0 0; padding: 12px 14px; background: #e0f2fe; border-radius: 12px; color: #075985; }
+    .climate-thermostat { margin-top: 16px; padding: 16px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 14px; }
+    .climate-thermostat h3 { margin-bottom: 6px; }
+    .climate-diagram-note { margin: 0 0 12px; color: #475569; font-size: 14px; }
+    .thermostat-figure { max-width: 540px; margin: auto; padding: 13px; border-radius: 15px; background: #334155; box-shadow: 0 6px 15px #0f172a33; }
+    .thermostat-screen { background: #c9e4d9; color: #1e3a33; border: 5px solid #94a3b8; border-radius: 7px; padding: 13px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .thermostat-top { font-size: 16px; letter-spacing: .5px; }
+    .thermostat-reading { display: flex; justify-content: space-between; align-items: flex-end; margin: 8px 0 5px; }
+    .thermostat-reading .mode { font: 700 16px Arial, sans-serif; border: 1px solid currentColor; border-radius: 4px; padding: 2px 5px; }
+    .thermostat-reading .temperature { font-size: clamp(34px, 8vw, 53px); font-weight: 700; }
+    .thermostat-buttons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-top: 9px; }
+    .thermostat-buttons span { text-align: center; padding: 9px 1px; font-size: 13px; font-weight: 700; background: #e2e8f0; border-radius: 6px; color: #0f172a; }
+    .thermostat-buttons span.is-important { background: #fef08a; }
+    .thermostat-caption { margin: 12px 0 0; font-size: 14px; color: #334155; }
+
+    @media (max-width: 720px) {
+      .climate-season-grid { grid-template-columns: 1fr; }
+      .climate-head strong { font-size: 20px; }
+      .climate-card > summary { padding: 17px; }
+      .climate-content { padding: 0 15px 17px; }
+    }
+
     @media (max-width: 720px) {
       .hero-image {
         height: 200px;
@@ -434,6 +453,41 @@
       </div>
     </section>
 
+    <details class="card climate-card" id="climateCard">
+      <summary>
+        <span class="climate-icon" aria-hidden="true">🔥❄️</span>
+        <span class="climate-head"><strong id="climateTitle">Riscaldamento e aria condizionata</strong><small id="climateSubtitle">Apri le istruzioni per INVERNO / ESTATE e temperatura</small></span>
+        <span class="climate-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="climate-content">
+        <div class="climate-season-grid">
+          <div class="climate-season climate-winter">
+            <h3 id="climateWinterTitle">🔥 INVERNO · Riscaldamento a pavimento</h3>
+            <ol id="climateWinterSteps"></ol>
+          </div>
+          <div class="climate-season climate-summer">
+            <h3 id="climateSummerTitle">❄️ ESTATE · Aria condizionata</h3>
+            <ol id="climateSummerSteps"></ol>
+          </div>
+        </div>
+        <p class="climate-tip" id="climateImportant">Importante: in inverno il calore arriva dal pavimento, non dai ventilconvettori. In estate, dopo aver impostato ESTATE sul termostato, accendere anche i ventilconvettori (FAN).</p>
+        <div class="climate-thermostat">
+          <h3 id="climateDiagramTitle">Come usare il termostato</h3>
+          <p class="climate-diagram-note" id="climateDiagramNote">Schema illustrativo basato sul termostato Fantini Cosmi CH191 presente in casa.</p>
+          <div class="thermostat-figure" role="img" aria-label="Schema del termostato: sei pulsanti; PROG è il terzo, la freccia su il quarto e la freccia giù il quinto.">
+            <div class="thermostat-screen">
+              <div class="thermostat-top">TMan=21.0°</div>
+              <div class="thermostat-reading"><span class="mode">MAN</span><span class="temperature">18.9°</span></div>
+            </div>
+            <div class="thermostat-buttons"><span>SEL</span><span>—</span><span class="is-important">PROG</span><span class="is-important">▲</span><span class="is-important">▼</span><span>OFF</span></div>
+          </div>
+          <p class="thermostat-caption" id="climateDiagramCaption">PROG = 3° tasto · ▲ = 4° · ▼ = 5°. La temperatura grande (18,9° nell'esempio) è quella della stanza; TMan (21°) è quella desiderata.</p>
+          <ol class="steps" id="climateTemperatureSteps" style="margin-top:14px"></ol>
+        </div>
+        <p class="climate-tip" id="climateHelp">Se non compare la fiammella in inverno nonostante la stanza sia più fredda della temperatura impostata, verificare nuovamente INVERNO nel menu PROG. In caso di difficoltà, inviare una foto del display all'host su WhatsApp.</p>
+      </div>
+    </details>
+
     <section class="card audio-guide-card">
       <div class="audio-guide-header">
         <div class="audio-guide-icon" aria-hidden="true">🎧</div>
@@ -487,15 +541,6 @@
             <div class="note"><a href="https://wa.me/393351838555?text=Buongiorno%2C%20vorrei%20prenotare%20un%20taxi%20a%20Modena" target="_blank" rel="noopener noreferrer" id="taxiWhatsapp">WhatsApp diretto: +39 335 1838555</a></div>
             <div class="note" id="taxiNote">COTAMO ufficiale, servizio attivo 24 ore su 24</div>
           </div>
-        </div>
-      </div>
-
-      <div class="luggage-card">
-        <h2 class="luggage-title" id="luggageTitle">🧳 Deposito bagagli vicino con sconto 10%</h2>
-        <p class="luggage-text" id="luggageText">Se arrivi prima del check-in o vuoi lasciare i bagagli dopo il check-out, puoi prenotare un box presso Luggage Lounge, a pochi passi dall'appartamento. Scegli il box sul loro sito, inserisci il codice promo e riceverai direttamente da loro le istruzioni per aprire il locale e la cassetta prenotata.</p>
-        <div class="promo-code" id="luggageCode">Codice promo: 270526</div>
-        <div class="button-row" style="margin-top: 0;">
-          <a class="btn-secondary" href="https://www.luggage-lounge.com" target="_blank" rel="noopener noreferrer" id="luggageButton">Prenota su Luggage Lounge</a>
         </div>
       </div>
     </section>
@@ -627,10 +672,6 @@
         taxiPhone: "Tel. 059 374242",
         taxiWhatsapp: "WhatsApp diretto: +39 335 1838555",
         taxiNote: "COTAMO ufficiale, servizio attivo 24 ore su 24",
-        luggageTitle: "🧳 Deposito bagagli vicino con sconto 10%",
-        luggageText: "Se arrivi prima del check-in o vuoi lasciare i bagagli dopo il check-out, puoi prenotare un box presso Luggage Lounge, a pochi passi dall'appartamento. Scegli il box sul loro sito, inserisci il codice promo e riceverai direttamente da loro le istruzioni per aprire il locale e la cassetta prenotata.",
-        luggageCode: "Codice promo: 270526",
-        luggageButton: "Prenota su Luggage Lounge",
         accessTitle: "🔑 Accesso",
         accessList: [
           "Apri il portone principale digitando il codice sul citofono.",
@@ -726,10 +767,6 @@
         taxiPhone: "Phone 059 374242",
         taxiWhatsapp: "Direct WhatsApp: +39 335 1838555",
         taxiNote: "Official COTAMO service, available 24/7",
-        luggageTitle: "🧳 Nearby luggage storage with 10% discount",
-        luggageText: "If you arrive before check-in or need to leave your luggage after check-out, you can book a box at Luggage Lounge, just a short walk from the apartment. Choose the box on their website, enter the promo code and they will send you the instructions to open the location and your reserved locker.",
-        luggageCode: "Promo code: 270526",
-        luggageButton: "Book on Luggage Lounge",
         accessTitle: "🔑 Access",
         accessList: [
           "Open the main entrance door by entering the code on the intercom.",
@@ -825,10 +862,6 @@
         taxiPhone: "Tél. 059 374242",
         taxiWhatsapp: "WhatsApp direct : +39 335 1838555",
         taxiNote: "Service officiel COTAMO, disponible 24h/24",
-        luggageTitle: "🧳 Consigne à bagages à proximité avec 10% de réduction",
-        luggageText: "Si vous arrivez avant le check-in ou si vous souhaitez laisser vos bagages après le check-out, vous pouvez réserver un box chez Luggage Lounge, à quelques pas de l'appartement. Choisissez le box sur leur site, saisissez le code promo et ils vous enverront les instructions pour ouvrir le local et le casier réservé.",
-        luggageCode: "Code promo : 270526",
-        luggageButton: "Réserver sur Luggage Lounge",
         accessTitle: "🔑 Accès",
         accessList: [
           "Ouvrez la porte principale en entrant le code sur l’interphone.",
@@ -924,10 +957,6 @@
         taxiPhone: "Tel. 059 374242",
         taxiWhatsapp: "WhatsApp directo: +39 335 1838555",
         taxiNote: "Servicio oficial COTAMO, disponible 24/7",
-        luggageTitle: "🧳 Consigna de equipaje cercana con 10% de descuento",
-        luggageText: "Si llegas antes del check-in o necesitas dejar el equipaje después del check-out, puedes reservar un box en Luggage Lounge, a pocos pasos del apartamento. Elige el box en su sitio web, introduce el código promocional y ellos te enviarán las instrucciones para abrir el local y la taquilla reservada.",
-        luggageCode: "Código promo: 270526",
-        luggageButton: "Reservar en Luggage Lounge",
         accessTitle: "🔑 Acceso",
         accessList: [
           "Abre la puerta principal introduciendo el código en el portero.",
@@ -1023,10 +1052,6 @@
         taxiPhone: "Tel. 059 374242",
         taxiWhatsapp: "Direktes WhatsApp: +39 335 1838555",
         taxiNote: "Offizieller COTAMO-Service, rund um die Uhr verfügbar",
-        luggageTitle: "🧳 Gepäckaufbewahrung in der Nähe mit 10% Rabatt",
-        luggageText: "Wenn Sie vor dem Check-in ankommen oder Ihr Gepäck nach dem Check-out noch aufbewahren möchten, können Sie bei Luggage Lounge, nur wenige Schritte von der Wohnung entfernt, eine Box buchen. Wählen Sie die Box auf der Website, geben Sie den Promocode ein und Sie erhalten direkt von Luggage Lounge die Anleitung zum Öffnen des Raums und des gebuchten Schließfachs.",
-        luggageCode: "Promocode: 270526",
-        luggageButton: "Bei Luggage Lounge buchen",
         accessTitle: "🔑 Zugang",
         accessList: [
           "Öffnen Sie die Haupteingangstür, indem Sie den Code an der Gegensprechanlage eingeben.",
@@ -1097,6 +1122,95 @@
       }
     };
 
+    const climateTranslations = {
+      it: {
+        title: "Riscaldamento e aria condizionata",
+        subtitle: "Apri: INVERNO, ESTATE e regolazione della temperatura",
+        winterTitle: "🔥 INVERNO · Riscaldamento a pavimento",
+        summerTitle: "❄️ ESTATE · Aria condizionata",
+        winter: [
+          "Premi <strong>PROG</strong> brevemente (3° tasto da sinistra).",
+          "Nel menu controlla la stagione: con <strong>▲ / ▼</strong> scegli <strong>INVERNO</strong> e conferma con <strong>ENTER</strong> (3° tasto, nel menu).",
+          "Verifica che sulla schermata principale ci sia <strong>MAN</strong>. Altrimenti premi <strong>SEL</strong> finché compare MAN.",
+          "Con <strong>▲ / ▼</strong> imposta <strong>TMan a 21–22 °C</strong>, più alta della temperatura della stanza.",
+          "La <strong>fiammella 🔥</strong> indica la richiesta di calore. Il pavimento impiega tempo a riscaldarsi."
+        ],
+        summer: [
+          "Premi <strong>PROG</strong> brevemente (3° tasto da sinistra).",
+          "Con <strong>▲ / ▼</strong> scegli <strong>ESTATE</strong> e conferma con <strong>ENTER</strong> (3° tasto, nel menu).",
+          "Verifica <strong>MAN</strong> sulla schermata principale; se manca, selezionalo con <strong>SEL</strong>.",
+          "Con <strong>▲ / ▼</strong> imposta <strong>TMan a circa 24–26 °C</strong>, più bassa della temperatura della stanza se vuoi raffrescare.",
+          "<strong>Accendi anche i ventilconvettori (FAN)</strong> dai rispettivi comandi e regola la ventilazione."
+        ],
+        important: "⚠️ In INVERNO il calore arriva dal pavimento: NON serve accendere i FAN. In ESTATE, dopo aver selezionato ESTATE sul termostato, occorre accendere anche i FAN.",
+        diagramTitle: "Riconosci i pulsanti del termostato",
+        diagramNote: "Disegno schematico basato sul Fantini Cosmi CH191 installato nell'appartamento.",
+        diagramCaption: "<strong>PROG = 3° tasto · ▲ = 4° · ▼ = 5°.</strong> Il numero grande (18,9° nell'esempio) è la temperatura della stanza; <strong>TMan</strong> (21°) è la temperatura impostata.",
+        temperature: ["In modalità <strong>MAN</strong> usa direttamente <strong>▲</strong> per alzare o <strong>▼</strong> per abbassare la temperatura TMan.", "In <strong>INVERNO</strong> imposta TMan sopra la temperatura ambiente. In <strong>ESTATE</strong> impostala sotto la temperatura ambiente per raffrescare."],
+        help: "Se in INVERNO non compare la fiammella anche con TMan più alta della temperatura ambiente, ricontrolla la voce INVERNO in PROG. Se il problema persiste, invia una foto del display all'host su WhatsApp."
+      },
+      en: {
+        title: "Heating and air conditioning", subtitle: "Open: WINTER, SUMMER and temperature settings",
+        winterTitle: "🔥 WINTER · Underfloor heating", summerTitle: "❄️ SUMMER · Air conditioning",
+        winter: ["Briefly press <strong>PROG</strong> (3rd button from the left).", "Use <strong>▲ / ▼</strong> to select <strong>INVERNO (WINTER)</strong>, then <strong>ENTER</strong> (3rd button in this menu).", "The main screen should display <strong>MAN</strong>. If it does not, press <strong>SEL</strong> until MAN appears.", "Use <strong>▲ / ▼</strong> to set <strong>TMan to 21–22°C</strong>, above the current room temperature.", "The <strong>flame 🔥</strong> means heating has been requested. Underfloor heating takes time to warm up."],
+        summer: ["Briefly press <strong>PROG</strong> (3rd button from the left).", "Use <strong>▲ / ▼</strong> to select <strong>ESTATE (SUMMER)</strong>, then <strong>ENTER</strong> (3rd button in this menu).", "Check that <strong>MAN</strong> appears on the main screen; if not, use <strong>SEL</strong>.", "Use <strong>▲ / ▼</strong> to set <strong>TMan to around 24–26°C</strong>, below room temperature when you want cooling.", "<strong>Also switch on the fan-coil units (FAN)</strong> using their own controls and adjust the fan speed."],
+        important: "⚠️ In WINTER, heat comes from the floor: do NOT switch on the FAN units for heating. In SUMMER, select ESTATE on the thermostat AND switch on the FAN units.",
+        diagramTitle: "Find the thermostat buttons", diagramNote: "Simplified drawing of the Fantini Cosmi CH191 installed in the apartment.",
+        diagramCaption: "<strong>PROG = 3rd button · ▲ = 4th · ▼ = 5th.</strong> The large number (18.9° here) is the current room temperature; <strong>TMan</strong> (21°) is your target temperature.",
+        temperature: ["In <strong>MAN</strong> mode, press <strong>▲</strong> to increase or <strong>▼</strong> to decrease TMan.", "For <strong>WINTER</strong>, set TMan above room temperature. For <strong>SUMMER</strong> cooling, set it below room temperature."],
+        help: "If the flame does not appear in WINTER although TMan is above room temperature, check the INVERNO setting in PROG again. If needed, send the host a photo of the screen on WhatsApp."
+      },
+      fr: {
+        title: "Chauffage et climatisation", subtitle: "Ouvrir : HIVER, ÉTÉ et réglage de la température",
+        winterTitle: "🔥 HIVER · Chauffage au sol", summerTitle: "❄️ ÉTÉ · Climatisation",
+        winter: ["Appuyez brièvement sur <strong>PROG</strong> (3e bouton à partir de la gauche).", "Avec <strong>▲ / ▼</strong>, choisissez <strong>INVERNO (HIVER)</strong>, puis <strong>ENTER</strong> (3e bouton dans ce menu).", "L'écran principal doit afficher <strong>MAN</strong>. Sinon, appuyez sur <strong>SEL</strong> jusqu'à voir MAN.", "Réglez <strong>TMan sur 21–22 °C</strong> avec <strong>▲ / ▼</strong>, au-dessus de la température de la pièce.", "La <strong>flamme 🔥</strong> indique une demande de chauffage. Le sol met du temps à chauffer."],
+        summer: ["Appuyez brièvement sur <strong>PROG</strong> (3e bouton à partir de la gauche).", "Avec <strong>▲ / ▼</strong>, choisissez <strong>ESTATE (ÉTÉ)</strong>, puis <strong>ENTER</strong> (3e bouton dans ce menu).", "Vérifiez l'affichage <strong>MAN</strong> ; sinon, utilisez <strong>SEL</strong>.", "Réglez <strong>TMan vers 24–26 °C</strong> avec <strong>▲ / ▼</strong>, en dessous de la température ambiante pour rafraîchir.", "<strong>Allumez aussi les ventilo-convecteurs (FAN)</strong> avec leurs commandes et réglez la ventilation."],
+        important: "⚠️ En HIVER, le chauffage vient du sol : inutile d'allumer les FAN. En ÉTÉ, choisissez ESTATE sur le thermostat ET allumez les FAN.",
+        diagramTitle: "Repérez les boutons du thermostat", diagramNote: "Schéma simplifié du Fantini Cosmi CH191 installé dans l'appartement.",
+        diagramCaption: "<strong>PROG = 3e bouton · ▲ = 4e · ▼ = 5e.</strong> Le grand nombre (18,9° ici) est la température ambiante ; <strong>TMan</strong> (21°) est la consigne.",
+        temperature: ["En mode <strong>MAN</strong>, utilisez <strong>▲</strong> pour augmenter ou <strong>▼</strong> pour diminuer TMan.", "En <strong>HIVER</strong>, réglez TMan au-dessus de la température ambiante ; en <strong>ÉTÉ</strong>, en dessous pour rafraîchir."],
+        help: "Si la flamme n'apparaît pas en HIVER alors que TMan est supérieure à la température ambiante, vérifiez INVERNO dans PROG. Si besoin, envoyez une photo de l'écran à l'hôte sur WhatsApp."
+      },
+      es: {
+        title: "Calefacción y aire acondicionado", subtitle: "Abrir: INVIERNO, VERANO y ajuste de temperatura",
+        winterTitle: "🔥 INVIERNO · Suelo radiante", summerTitle: "❄️ VERANO · Aire acondicionado",
+        winter: ["Pulsa brevemente <strong>PROG</strong> (3.er botón desde la izquierda).", "Con <strong>▲ / ▼</strong>, elige <strong>INVERNO (INVIERNO)</strong> y confirma con <strong>ENTER</strong> (3.er botón en este menú).", "En la pantalla principal debe aparecer <strong>MAN</strong>. Si no, pulsa <strong>SEL</strong> hasta que aparezca.", "Con <strong>▲ / ▼</strong>, ajusta <strong>TMan a 21–22 °C</strong>, por encima de la temperatura ambiente.", "La <strong>llama 🔥</strong> indica que se solicita calor. El suelo radiante tarda en calentarse."],
+        summer: ["Pulsa brevemente <strong>PROG</strong> (3.er botón desde la izquierda).", "Con <strong>▲ / ▼</strong>, elige <strong>ESTATE (VERANO)</strong> y confirma con <strong>ENTER</strong> (3.er botón en este menú).", "Comprueba que aparezca <strong>MAN</strong> en pantalla; si no, usa <strong>SEL</strong>.", "Con <strong>▲ / ▼</strong>, ajusta <strong>TMan a unos 24–26 °C</strong>, por debajo de la temperatura ambiente para enfriar.", "<strong>Enciende también los ventiloconvectores (FAN)</strong> con sus propios mandos y ajusta el ventilador."],
+        important: "⚠️ En INVIERNO el calor procede del suelo: NO hace falta encender los FAN. En VERANO, selecciona ESTATE en el termostato Y enciende los FAN.",
+        diagramTitle: "Identifica los botones del termostato", diagramNote: "Dibujo esquemático del Fantini Cosmi CH191 instalado en el apartamento.",
+        diagramCaption: "<strong>PROG = 3.er botón · ▲ = 4.º · ▼ = 5.º.</strong> El número grande (18,9° aquí) es la temperatura ambiente; <strong>TMan</strong> (21°) es la temperatura deseada.",
+        temperature: ["En modo <strong>MAN</strong>, pulsa <strong>▲</strong> para subir o <strong>▼</strong> para bajar TMan.", "En <strong>INVIERNO</strong>, pon TMan por encima de la temperatura ambiente. En <strong>VERANO</strong>, por debajo para enfriar."],
+        help: "Si en INVIERNO no aparece la llama aunque TMan sea mayor que la temperatura ambiente, comprueba INVERNO en PROG. Si necesitas ayuda, envía una foto de la pantalla al anfitrión por WhatsApp."
+      },
+      de: {
+        title: "Heizung und Klimaanlage", subtitle: "Öffnen: WINTER, SOMMER und Temperatureinstellung",
+        winterTitle: "🔥 WINTER · Fußbodenheizung", summerTitle: "❄️ SOMMER · Klimaanlage",
+        winter: ["<strong>PROG</strong> kurz drücken (3. Taste von links).", "Mit <strong>▲ / ▼</strong> <strong>INVERNO (WINTER)</strong> wählen und mit <strong>ENTER</strong> bestätigen (3. Taste in diesem Menü).", "Auf dem Hauptbildschirm muss <strong>MAN</strong> stehen. Falls nicht, <strong>SEL</strong> drücken, bis MAN erscheint.", "Mit <strong>▲ / ▼</strong> <strong>TMan auf 21–22 °C</strong> einstellen, also über die aktuelle Raumtemperatur.", "Die <strong>Flamme 🔥</strong> zeigt an, dass Wärme angefordert wird. Der Fußboden erwärmt sich langsam."],
+        summer: ["<strong>PROG</strong> kurz drücken (3. Taste von links).", "Mit <strong>▲ / ▼</strong> <strong>ESTATE (SOMMER)</strong> wählen und mit <strong>ENTER</strong> bestätigen (3. Taste in diesem Menü).", "Prüfen, ob <strong>MAN</strong> angezeigt wird; sonst mit <strong>SEL</strong> auswählen.", "Mit <strong>▲ / ▼</strong> <strong>TMan auf etwa 24–26 °C</strong> stellen, zum Kühlen unter die Raumtemperatur.", "<strong>Zusätzlich die Gebläsekonvektoren (FAN) einschalten</strong> und die Lüfterstufe an deren Bedienelementen einstellen."],
+        important: "⚠️ Im WINTER kommt die Wärme aus dem Fußboden: FAN nicht zum Heizen einschalten. Im SOMMER ESTATE am Thermostat wählen UND die FAN-Geräte einschalten.",
+        diagramTitle: "Die Tasten des Thermostats", diagramNote: "Vereinfachte Zeichnung des Fantini Cosmi CH191 in der Wohnung.",
+        diagramCaption: "<strong>PROG = 3. Taste · ▲ = 4. · ▼ = 5.</strong> Die große Zahl (hier 18,9°) ist die Raumtemperatur; <strong>TMan</strong> (21°) ist der Sollwert.",
+        temperature: ["Im Modus <strong>MAN</strong> mit <strong>▲</strong> TMan erhöhen oder mit <strong>▼</strong> senken.", "Im <strong>WINTER</strong> TMan über die Raumtemperatur einstellen; im <strong>SOMMER</strong> zum Kühlen darunter."],
+        help: "Wenn im WINTER trotz höherem TMan keine Flamme erscheint, im Menü PROG nochmals INVERNO prüfen. Bei Problemen ein Foto des Displays per WhatsApp an den Gastgeber senden."
+      }
+    };
+
+    function renderClimate(lang) {
+      const t = climateTranslations[lang];
+      document.getElementById("climateTitle").textContent = t.title;
+      document.getElementById("climateSubtitle").textContent = t.subtitle;
+      document.getElementById("climateWinterTitle").textContent = t.winterTitle;
+      document.getElementById("climateSummerTitle").textContent = t.summerTitle;
+      renderList("climateWinterSteps", t.winter);
+      renderList("climateSummerSteps", t.summer);
+      document.getElementById("climateImportant").textContent = t.important;
+      document.getElementById("climateDiagramTitle").textContent = t.diagramTitle;
+      document.getElementById("climateDiagramNote").textContent = t.diagramNote;
+      document.getElementById("climateDiagramCaption").innerHTML = t.diagramCaption;
+      renderList("climateTemperatureSteps", t.temperature);
+      document.getElementById("climateHelp").textContent = t.help;
+    }
+
     function renderList(elementId, items) {
       const element = document.getElementById(elementId);
       element.innerHTML = items.map(item => `<li>${item}</li>`).join("");
@@ -1104,6 +1218,8 @@
 
     function setLanguage(lang) {
       const t = translations[lang];
+
+      renderClimate(lang);
 
       document.documentElement.lang = lang;
       document.getElementById("subtitle").textContent = t.subtitle;
@@ -1131,10 +1247,6 @@
       document.getElementById("taxiPhone").textContent = t.taxiPhone;
       document.getElementById("taxiWhatsapp").textContent = t.taxiWhatsapp;
       document.getElementById("taxiNote").textContent = t.taxiNote;
-      document.getElementById("luggageTitle").textContent = t.luggageTitle;
-      document.getElementById("luggageText").textContent = t.luggageText;
-      document.getElementById("luggageCode").textContent = t.luggageCode;
-      document.getElementById("luggageButton").textContent = t.luggageButton;
       document.getElementById("accessTitle").textContent = t.accessTitle;
       document.getElementById("rulesTitle").textContent = t.rulesTitle;
       document.getElementById("trashTitle").textContent = t.trashTitle;
