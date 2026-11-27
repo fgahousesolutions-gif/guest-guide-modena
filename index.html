@@ -365,6 +365,11 @@
     .climate-chevron { font-size: 25px; color: #0369a1; }
     .climate-card[open] .climate-chevron { transform: rotate(180deg); }
     .climate-content { padding: 0 22px 22px; }
+    .climate-start { margin-bottom: 16px; padding: 18px; border: 2px solid #0f766e; border-radius: 14px; background: #f0fdfa; }
+    .climate-start h3 { margin: 0 0 10px; color: #115e59; font-size: 20px; }
+    .climate-start ol { margin: 0; padding-left: 22px; }
+    .climate-start li { margin-bottom: 9px; }
+    .climate-start p { margin: 10px 0 0; }
     .climate-season-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .climate-season { border-radius: 14px; padding: 18px; background: white; border: 1px solid #cbd5e1; }
     .climate-winter { border-top: 5px solid #f97316; }
@@ -460,6 +465,11 @@
         <span class="climate-chevron" aria-hidden="true">⌄</span>
       </summary>
       <div class="climate-content">
+        <div class="climate-start">
+          <h3 id="climateStartTitle">📟 1. Prima accendi il termostato</h3>
+          <ol id="climateStartSteps"></ol>
+          <p id="climateStartCheck"></p>
+        </div>
         <div class="climate-season-grid">
           <div class="climate-season climate-winter">
             <h3 id="climateWinterTitle">🔥 INVERNO · Riscaldamento a pavimento</h3>
@@ -1124,8 +1134,11 @@
 
     const climateTranslations = {
       it: {
+        startTitle: "📟 1. Prima accendi il termostato",
+        startSteps: ["Se sul display compare <strong>OFF</strong>, premi una volta il pulsante <strong>OFF</strong> (ultimo a destra): tornerà alla modalità precedente.", "Se non compare <strong>MAN</strong>, premi <strong>SEL</strong> (primo a sinistra) fino a visualizzare MAN.", "Con <strong>▲ / ▼</strong> imposta <strong>TMan a 21–22 °C</strong> in inverno, sopra la temperatura ambiente."],
+        startCheck: "<strong>🔥 Se compare la fiammella, è tutto corretto!</strong> Il riscaldamento a pavimento si attiva gradualmente. <strong>Se non compare la fiammella</strong> e la stanza è più fredda della temperatura impostata, passa al controllo INVERNO qui sotto.",
         title: "Riscaldamento e aria condizionata",
-        subtitle: "Apri: INVERNO, ESTATE e regolazione della temperatura",
+        subtitle: "Prima OFF → MAN, poi controllo INVERNO se manca la fiammella",
         winterTitle: "🔥 INVERNO · Riscaldamento a pavimento",
         summerTitle: "❄️ ESTATE · Aria condizionata",
         winter: [
@@ -1150,6 +1163,9 @@
         help: "Se in INVERNO non compare la fiammella anche con TMan più alta della temperatura ambiente, ricontrolla la voce INVERNO in PROG. Se il problema persiste, invia una foto del display all'host su WhatsApp."
       },
       en: {
+        startTitle: "📟 1. First, switch on the thermostat",
+        startSteps: ["If the display shows <strong>OFF</strong>, press the <strong>OFF</strong> button (far right) once to restore the previous mode.", "If <strong>MAN</strong> is not displayed, press <strong>SEL</strong> (far left) until MAN appears.", "In winter, use <strong>▲ / ▼</strong> to set <strong>TMan to 21–22°C</strong>, above room temperature."],
+        startCheck: "<strong>🔥 If the flame appears, you're done!</strong> Underfloor heating warms up gradually. <strong>If there is no flame</strong> and room temperature is below the target, check the WINTER setting below.",
         title: "Heating and air conditioning", subtitle: "Open: WINTER, SUMMER and temperature settings",
         winterTitle: "🔥 WINTER · Underfloor heating", summerTitle: "❄️ SUMMER · Air conditioning",
         winter: ["Briefly press <strong>PROG</strong> (3rd button from the left).", "Use <strong>▲ / ▼</strong> to select <strong>INVERNO (WINTER)</strong>, then <strong>ENTER</strong> (3rd button in this menu).", "The main screen should display <strong>MAN</strong>. If it does not, press <strong>SEL</strong> until MAN appears.", "Use <strong>▲ / ▼</strong> to set <strong>TMan to 21–22°C</strong>, above the current room temperature.", "The <strong>flame 🔥</strong> means heating has been requested. Underfloor heating takes time to warm up."],
@@ -1161,6 +1177,9 @@
         help: "If the flame does not appear in WINTER although TMan is above room temperature, check the INVERNO setting in PROG again. If needed, send the host a photo of the screen on WhatsApp."
       },
       fr: {
+        startTitle: "📟 1. Allumez d’abord le thermostat",
+        startSteps: ["Si l'écran affiche <strong>OFF</strong>, appuyez une fois sur le bouton <strong>OFF</strong> (tout à droite) pour rétablir le mode précédent.", "Si <strong>MAN</strong> n'apparaît pas, appuyez sur <strong>SEL</strong> (tout à gauche) jusqu'à voir MAN.", "En hiver, réglez <strong>TMan à 21–22 °C</strong> avec <strong>▲ / ▼</strong>, au-dessus de la température ambiante."],
+        startCheck: "<strong>🔥 Si la flamme apparaît, c’est bon !</strong> Le sol chauffe progressivement. <strong>Si la flamme n'apparaît pas</strong> alors que la pièce est plus froide que la consigne, vérifiez le réglage HIVER ci-dessous.",
         title: "Chauffage et climatisation", subtitle: "Ouvrir : HIVER, ÉTÉ et réglage de la température",
         winterTitle: "🔥 HIVER · Chauffage au sol", summerTitle: "❄️ ÉTÉ · Climatisation",
         winter: ["Appuyez brièvement sur <strong>PROG</strong> (3e bouton à partir de la gauche).", "Avec <strong>▲ / ▼</strong>, choisissez <strong>INVERNO (HIVER)</strong>, puis <strong>ENTER</strong> (3e bouton dans ce menu).", "L'écran principal doit afficher <strong>MAN</strong>. Sinon, appuyez sur <strong>SEL</strong> jusqu'à voir MAN.", "Réglez <strong>TMan sur 21–22 °C</strong> avec <strong>▲ / ▼</strong>, au-dessus de la température de la pièce.", "La <strong>flamme 🔥</strong> indique une demande de chauffage. Le sol met du temps à chauffer."],
@@ -1172,6 +1191,9 @@
         help: "Si la flamme n'apparaît pas en HIVER alors que TMan est supérieure à la température ambiante, vérifiez INVERNO dans PROG. Si besoin, envoyez une photo de l'écran à l'hôte sur WhatsApp."
       },
       es: {
+        startTitle: "📟 1. Primero enciende el termostato",
+        startSteps: ["Si aparece <strong>OFF</strong>, pulsa una vez el botón <strong>OFF</strong> (extremo derecho) para recuperar el modo anterior.", "Si no aparece <strong>MAN</strong>, pulsa <strong>SEL</strong> (extremo izquierdo) hasta que aparezca MAN.", "En invierno, usa <strong>▲ / ▼</strong> para ajustar <strong>TMan a 21–22 °C</strong>, por encima de la temperatura ambiente."],
+        startCheck: "<strong>🔥 ¡Si aparece la llama, ya está!</strong> El suelo radiante se calienta gradualmente. <strong>Si no aparece la llama</strong> y la habitación está más fría que la temperatura seleccionada, comprueba INVIERNO a continuación.",
         title: "Calefacción y aire acondicionado", subtitle: "Abrir: INVIERNO, VERANO y ajuste de temperatura",
         winterTitle: "🔥 INVIERNO · Suelo radiante", summerTitle: "❄️ VERANO · Aire acondicionado",
         winter: ["Pulsa brevemente <strong>PROG</strong> (3.er botón desde la izquierda).", "Con <strong>▲ / ▼</strong>, elige <strong>INVERNO (INVIERNO)</strong> y confirma con <strong>ENTER</strong> (3.er botón en este menú).", "En la pantalla principal debe aparecer <strong>MAN</strong>. Si no, pulsa <strong>SEL</strong> hasta que aparezca.", "Con <strong>▲ / ▼</strong>, ajusta <strong>TMan a 21–22 °C</strong>, por encima de la temperatura ambiente.", "La <strong>llama 🔥</strong> indica que se solicita calor. El suelo radiante tarda en calentarse."],
@@ -1183,6 +1205,9 @@
         help: "Si en INVIERNO no aparece la llama aunque TMan sea mayor que la temperatura ambiente, comprueba INVERNO en PROG. Si necesitas ayuda, envía una foto de la pantalla al anfitrión por WhatsApp."
       },
       de: {
+        startTitle: "📟 1. Zuerst das Thermostat einschalten",
+        startSteps: ["Wenn <strong>OFF</strong> angezeigt wird, die Taste <strong>OFF</strong> (ganz rechts) einmal drücken, um zum vorherigen Modus zurückzukehren.", "Wenn <strong>MAN</strong> nicht erscheint, <strong>SEL</strong> (ganz links) drücken, bis MAN angezeigt wird.", "Im Winter mit <strong>▲ / ▼</strong> <strong>TMan auf 21–22 °C</strong> stellen, also über die Raumtemperatur."],
+        startCheck: "<strong>🔥 Wenn die Flamme erscheint, ist alles richtig!</strong> Die Fußbodenheizung erwärmt sich langsam. <strong>Wenn keine Flamme erscheint</strong> und die Raumtemperatur unter dem Sollwert liegt, die WINTER-Einstellung unten prüfen.",
         title: "Heizung und Klimaanlage", subtitle: "Öffnen: WINTER, SOMMER und Temperatureinstellung",
         winterTitle: "🔥 WINTER · Fußbodenheizung", summerTitle: "❄️ SOMMER · Klimaanlage",
         winter: ["<strong>PROG</strong> kurz drücken (3. Taste von links).", "Mit <strong>▲ / ▼</strong> <strong>INVERNO (WINTER)</strong> wählen und mit <strong>ENTER</strong> bestätigen (3. Taste in diesem Menü).", "Auf dem Hauptbildschirm muss <strong>MAN</strong> stehen. Falls nicht, <strong>SEL</strong> drücken, bis MAN erscheint.", "Mit <strong>▲ / ▼</strong> <strong>TMan auf 21–22 °C</strong> einstellen, also über die aktuelle Raumtemperatur.", "Die <strong>Flamme 🔥</strong> zeigt an, dass Wärme angefordert wird. Der Fußboden erwärmt sich langsam."],
@@ -1197,6 +1222,9 @@
 
     function renderClimate(lang) {
       const t = climateTranslations[lang];
+      document.getElementById("climateStartTitle").textContent = t.startTitle;
+      renderList("climateStartSteps", t.startSteps);
+      document.getElementById("climateStartCheck").innerHTML = t.startCheck;
       document.getElementById("climateTitle").textContent = t.title;
       document.getElementById("climateSubtitle").textContent = t.subtitle;
       document.getElementById("climateWinterTitle").textContent = t.winterTitle;
