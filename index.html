@@ -458,6 +458,14 @@
       </div>
     </section>
 
+    <section class="card" id="transferCard">
+      <h2 id="transferTitle">🚘 Transfer privato e deposito bagagli</h2>
+      <p class="intro-text" id="transferText">Organizza un transfer privato da o per aeroporto, stazione o altre destinazioni. Hai bisogno di lasciare i bagagli prima del check-in o dopo il check-out? Puoi richiedere anche il servizio Locker, da solo o insieme al transfer. Richiedi disponibilità e un preventivo senza impegno. Conferma e pagamento del transfer avvengono direttamente con l’operatore.</p>
+      <div class="button-row">
+        <a class="btn" id="transferButton" href="https://transfer.fgahousesolutions.it" target="_blank" rel="noopener noreferrer">Scopri i servizi e richiedi un preventivo</a>
+      </div>
+    </section>
+
     <details class="card climate-card" id="climateCard">
       <summary>
         <span class="climate-icon" aria-hidden="true">🔥❄️</span>
@@ -1250,6 +1258,10 @@
       renderClimate(lang);
 
       document.documentElement.lang = lang;
+      const transferCopy = ({"it":["🚘 Transfer privato e deposito bagagli","Organizza un transfer privato da o per aeroporto, stazione o altre destinazioni. Hai bisogno di lasciare i bagagli prima del check-in o dopo il check-out? Puoi richiedere anche il servizio Locker, da solo o insieme al transfer. Richiedi disponibilità e un preventivo senza impegno. Conferma e pagamento del transfer avvengono direttamente con l’operatore.","Scopri i servizi e richiedi un preventivo"],"en":["🚘 Private transfers and luggage storage","Arrange a private transfer to or from the airport, train station or other destinations. Need to store your luggage before check-in or after check-out? You can also request locker storage, on its own or combined with a transfer. Request availability and a no-obligation quote. Transfer confirmation and payment are handled directly by the transport provider.","Explore services and request a quote"],"fr":["🚘 Transfert privé et consigne à bagages","Organisez un transfert privé depuis ou vers l’aéroport, la gare ou d’autres destinations. Besoin de déposer vos bagages avant votre arrivée ou après votre départ ? Demandez également le service de consigne, seul ou associé à un transfert. Demandez les disponibilités et un devis sans engagement. La confirmation et le paiement du transfert se font directement auprès du transporteur.","Découvrir les services et demander un devis"],"es":["🚘 Traslado privado y consigna de equipaje","Organiza un traslado privado desde o hacia el aeropuerto, la estación u otros destinos. ¿Necesitas guardar el equipaje antes de la entrada o después de la salida? También puedes solicitar el servicio de consigna, por separado o junto con el traslado. Solicita disponibilidad y un presupuesto sin compromiso. La confirmación y el pago del traslado se realizan directamente con el transportista.","Descubrir los servicios y solicitar presupuesto"],"de":["🚘 Privater Transfer und Gepäckaufbewahrung","Organisieren Sie einen privaten Transfer zum oder vom Flughafen, Bahnhof oder zu anderen Zielen. Möchten Sie Ihr Gepäck vor dem Check-in oder nach dem Check-out aufbewahren? Sie können auch den Schließfachservice einzeln oder zusammen mit einem Transfer anfragen. Fragen Sie unverbindlich nach Verfügbarkeit und einem Angebot. Bestätigung und Zahlung des Transfers erfolgen direkt beim Transportunternehmen.","Services entdecken und Angebot anfordern"]})[lang] || ["🚘 Transfer privato e deposito bagagli","Organizza un transfer privato da o per aeroporto, stazione o altre destinazioni. Hai bisogno di lasciare i bagagli prima del check-in o dopo il check-out? Puoi richiedere anche il servizio Locker, da solo o insieme al transfer. Richiedi disponibilità e un preventivo senza impegno. Conferma e pagamento del transfer avvengono direttamente con l’operatore.","Scopri i servizi e richiedi un preventivo"];
+      document.getElementById("transferTitle").textContent = transferCopy[0];
+      document.getElementById("transferText").textContent = transferCopy[1];
+      document.getElementById("transferButton").textContent = transferCopy[2];
       document.getElementById("subtitle").textContent = t.subtitle;
       document.getElementById("introText").textContent = t.introText;
       document.getElementById("mapsButton").textContent = t.mapsButton;
