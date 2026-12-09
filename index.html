@@ -462,7 +462,7 @@
       <h2 id="transferTitle">🚘 Transfer privato e deposito bagagli</h2>
       <p class="intro-text" id="transferText">Organizza un transfer privato da o per aeroporto, stazione o altre destinazioni. Hai bisogno di lasciare i bagagli prima del check-in o dopo il check-out? Puoi richiedere anche il servizio Locker, da solo o insieme al transfer. Richiedi disponibilità e un preventivo senza impegno. Conferma e pagamento del transfer avvengono direttamente con l’operatore.</p>
       <div class="button-row">
-        <a class="btn" id="transferButton" href="https://transfer.fgahousesolutions.it" target="_blank" rel="noopener noreferrer">Scopri i servizi e richiedi un preventivo</a>
+        <a class="btn" id="transferButton" href="https://transfer.fgahousesolutions.it/?struttura=MO&amp;lang=it" target="_blank" rel="noopener noreferrer">Scopri i servizi e richiedi un preventivo</a>
       </div>
     </section>
 
@@ -1262,6 +1262,7 @@
       document.getElementById("transferTitle").textContent = transferCopy[0];
       document.getElementById("transferText").textContent = transferCopy[1];
       document.getElementById("transferButton").textContent = transferCopy[2];
+      document.getElementById("transferButton").href = "https://transfer.fgahousesolutions.it/?struttura=MO&lang=" + encodeURIComponent(lang);
       document.getElementById("subtitle").textContent = t.subtitle;
       document.getElementById("introText").textContent = t.introText;
       document.getElementById("mapsButton").textContent = t.mapsButton;
