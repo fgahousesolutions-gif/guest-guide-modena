@@ -427,34 +427,453 @@
         gap: 12px;
       }
     }
+  
+    /* FGA Guest Guide — Corso Adriano 13 | Premium visual theme.
+       Presentation only: original markup, translations and JavaScript unchanged. */
+    :root {
+      --bg: #f3efe7;
+      --card: #fffdf8;
+      --text: #253b45;
+      --muted: #56636a;
+      --accent: #243d4c;
+      --accent-2: #526d76;
+      --border: #ded8ce;
+      --shadow: 0 7px 25px rgba(36, 61, 76, .055);
+      --radius: 18px;
+      --link: #24586a;
+      --gold: #d9bf92;
+      --gold-dark: #86683e;
+      --warm: #eee7da;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    html { color-scheme: light; }
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, audio:focus-visible {
+      outline: 3px solid #ad8b54;
+      outline-offset: 3px;
+    }
+    .container {
+      max-width: 1184px;
+      padding: 30px 26px 46px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 20px 0;
+      align-items: stretch;
+    }
+    .container > * { grid-column: 1 / -1; min-width: 0; margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      margin: 0;
+    }
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      color: var(--accent);
+    }
+    h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.07; margin: 0; }
+    h2 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.18; margin-bottom: 12px; }
+    h3 { font-family: var(--sans); font-weight: 650; color: var(--accent); }
+    .subtitle { font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    .intro-text, .cta-text, .ecosystem-text { line-height: 1.7; font-size: 15px; }
+    .button-row { gap: 10px; margin-top: 16px; }
+    .btn, .btn-secondary {
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      border-width: 1px;
+      border-color: var(--accent);
+      font: 650 14px/1.35 var(--sans);
+      text-align: center;
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .btn { background: var(--accent); color: #fffdf8; }
+    .btn:hover { background: #355565; }
+    .btn-secondary { background: #f9f6ef; color: var(--accent); border-color: #c9c4b8; }
+    .btn-secondary:hover { background: #eae4d7; border-color: #b6a58a; }
+
+    /* The existing cover and opening information form one editorial hero. */
+    .hero-image {
+      grid-column: 2;
+      grid-row: 1;
+      height: auto;
+      min-height: 470px;
+      background-position: 52% center;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      box-shadow: 0 12px 35px rgba(36,61,76,.13);
+      border: 1px solid #c8c0af;
+      border-left: none;
+    }
+    .container > section.card:first-of-type {
+      grid-column: 1;
+      grid-row: 1;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(145deg, #1d3441 0%, #243d4c 66%, #304e58 100%);
+      border: 1px solid #243d4c;
+      border-right: 0;
+      border-radius: var(--radius) 0 0 var(--radius);
+      box-shadow: 0 12px 35px rgba(36,61,76,.13);
+      padding: 42px 38px;
+      color: #fffdf8;
+    }
+    .container > section.card:first-of-type::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      pointer-events: none;
+      border: 1px solid rgba(217,191,146,.22);
+      border-radius: 10px;
+      z-index: -1;
+    }
+    .container > section.card:first-of-type h1 { color: #fffdf8; max-width: 100%; text-wrap: balance; }
+    .container > section.card:first-of-type .subtitle {
+      order: -1;
+      color: var(--gold);
+      margin: 0 0 15px;
+    }
+    .container > section.card:first-of-type .intro-text { color: #ebe6db; margin: 16px 0 6px; max-width: 47ch; }
+    .container > section.card:first-of-type .button-row { gap: 8px; }
+    .container > section.card:first-of-type .button-row:first-of-type {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .container > section.card:first-of-type .button-row:first-of-type button {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1px solid #69818b;
+      border-radius: 7px;
+      background: transparent;
+      color: #fffdf8;
+      font-size: 13px;
+      font-weight: 550;
+    }
+    .container > section.card:first-of-type .button-row:first-of-type button:hover,
+    .container > section.card:first-of-type .button-row:first-of-type button:focus-visible {
+      background: #385767;
+      border-color: var(--gold);
+    }
+    .container > section.card:first-of-type .button-row:nth-of-type(2) .btn {
+      flex: 1 1 120px;
+      background: var(--gold);
+      color: #203743;
+      border-color: var(--gold);
+    }
+    .container > section.card:first-of-type .button-row:nth-of-type(2) .btn:hover { background: #e8d4b0; }
+    .container > section.card:first-of-type .button-row:nth-of-type(3) .btn-secondary {
+      flex: 1 1 115px;
+      background: transparent;
+      border-color: #6a8189;
+      color: #fffdf8;
+      font-size: 12px;
+      padding: 9px 10px;
+    }
+    .container > section.card:first-of-type .button-row:nth-of-type(3) .btn-secondary:hover { background: #385767; }
+
+    /* Concierge and audio use restrained feature treatments. */
+    #transferCard {
+      background: linear-gradient(110deg, #eee5d6, #fbf8f0 70%);
+      border-left: 4px solid #b19666;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 280px);
+      gap: 5px 28px;
+      align-items: center;
+    }
+    #transferCard h2 { grid-column: 1; margin: 0; font-size: clamp(25px, 2.8vw, 33px); }
+    #transferCard .intro-text { grid-column: 1; margin: 3px 0 0; }
+    #transferCard .button-row { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    #transferCard .btn { min-height: 52px; }
+    .audio-guide-card {
+      background: linear-gradient(105deg, rgba(255,253,248,.98) 20%, rgba(255,253,248,.88) 65%, rgba(255,253,248,.72)), url("./modena-audio-bg.png") center/cover no-repeat;
+    }
+    .audio-guide-header { margin-bottom: 10px; align-items: center; gap: 16px; }
+    .audio-guide-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--accent); color: #fffdf8; font-size: 23px;
+    }
+    .audio-guide-title { margin: 0 0 6px; }
+    .audio-guide-text { font-size: 15px; }
+    .audio-guide-player-label { font-size: 12px; text-transform: uppercase; letter-spacing: .065em; color: #52636a; }
+    .audio-guide-player { max-width: 700px; }
+    .audio-guide-note { color: #52636a; }
+
+    /* Information block — spacious, high contrast, no missing data. */
+    .grid-2 { gap: 0 28px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-2 > div + div { border-left: 1px solid var(--border); padding-left: 28px; }
+    .info-item { padding: 0 0 16px; margin: 0 0 16px; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .label { font-size: 12px; letter-spacing: .075em; text-transform: uppercase; color: #705b3d; margin-bottom: 5px; }
+    .value { font-size: 16px; color: var(--accent); font-weight: 550; overflow-wrap: anywhere; }
+    #checkinValue, #checkoutValue { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.25; }
+    .note { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+
+    /* Native details stay native; the card grid simply gives them breathing room. */
+    .container > .card:has(> .accordion) { padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .accordion { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    details.accordion-item {
+      min-width: 0; border: 1px solid var(--border); border-radius: 14px;
+      background: var(--card); box-shadow: var(--shadow);
+    }
+    details.accordion-item[open] { grid-column: 1 / -1; }
+    details.accordion-item summary {
+      font-family: var(--serif); font-weight: 400;
+      font-size: 22px; line-height: 1.35;
+      padding: 22px 24px; min-height: 78px;
+      color: var(--accent);
+    }
+    details.accordion-item summary:hover { background: #f4efe5; }
+    details.accordion-item summary::after {
+      background: #eee7da; border: 1px solid #ded5c5; color: var(--accent);
+      width: 32px; height: 32px; font: 500 20px/1 var(--sans);
+    }
+    details.accordion-item[open] summary { border-bottom: 1px solid var(--border); }
+    .details-content { padding: 20px 24px 24px; }
+    .steps li, .list li { font-size: 15px; margin-bottom: 11px; }
+    .steps li:last-child, .list li:last-child { margin-bottom: 0; }
+    .mini-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .mini-card { background: #f7f3eb; border-color: #ded8ce; border-radius: 12px; }
+
+    /* Keep heating/cooling distinctions and the thermostat diagram unchanged. */
+    .climate-card { padding: 0; background: #f9f7f1; border: 1px solid #b4c6ca; border-left: 4px solid #527780; }
+    .climate-card > summary { padding: 23px 30px; gap: 16px; }
+    .climate-icon { font-size: 25px; padding: 8px; background: #e9eee9; border-radius: 10px; }
+    .climate-head { min-width: 0; }
+    .climate-head strong { font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1.25; color: var(--accent); }
+    .climate-head small { color: var(--muted); }
+    .climate-chevron { color: var(--accent-2); }
+    .climate-content { padding: 0 30px 28px; }
+    .climate-season { border-radius: 12px; background: var(--card); }
+
+    .ecosystem-card {
+      background: linear-gradient(125deg,#203743,#294b59);
+      border-color: #243d4c; color: #fffdf8; padding: 35px 34px;
+    }
+    .ecosystem-kicker { color: var(--gold); border: none; background: none; padding: 0; letter-spacing: .16em; font-size: 11px; margin-bottom: 12px; }
+    .ecosystem-title { color: #fffdf8; margin-bottom: 10px; }
+    .ecosystem-text { color: #ebe6db; }
+    .ecosystem-card .button-row, .cta-card .button-row { justify-content: center; }
+    .ecosystem-card .btn-secondary { flex: 0 1 360px; background: var(--gold); border-color: var(--gold); color: #203743; }
+    .ecosystem-card .btn-secondary:hover { background: #e8d4b0; }
+    .cta-card { background: #f9f5ed; }
+    .cta-card .cta-text { max-width: 66ch; margin-left: auto; margin-right: auto; }
+    .cta-card .btn { flex: 0 1 360px; }
+
+    @media (max-width: 880px) {
+      .container { padding: 18px 18px 32px; }
+      .container > section.card:first-of-type { padding: 36px 26px; }
+      .hero-image { min-height: 430px; }
+      #transferCard { grid-template-columns: 1fr; gap: 8px; }
+      #transferCard .button-row { grid-column: 1; grid-row: auto; margin-top: 8px; }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 12px 12px 28px; grid-template-columns: minmax(0,1fr); gap: 14px; }
+      .hero-image { grid-column: 1; grid-row: 1; height: 235px; min-height: 0; border-radius: 16px 16px 0 0; border: 0; margin-bottom: -14px; background-position: center; }
+      .container > section.card:first-of-type { grid-column: 1; grid-row: 2; border-radius: 0 0 16px 16px; padding: 28px 20px 26px; }
+      .container > section.card:first-of-type::before { inset: 9px; border-radius: 7px; }
+      .container > section.card:first-of-type h1 { max-width: 100%; font-size: clamp(32px, 8.6vw, 43px); }
+      .container > section.card:first-of-type .subtitle { margin-bottom: 10px; font-size: 10px; }
+      .container > section.card:first-of-type .intro-text { margin-top: 12px; }
+      .container > section.card:first-of-type .button-row:first-of-type {
+        margin-top: 15px; display: grid; grid-template-columns: repeat(6,minmax(0,1fr));
+      }
+      .container > section.card:first-of-type .button-row:first-of-type button {
+        grid-column: span 2; padding: 7px 6px;
+      }
+      .container > section.card:first-of-type .button-row:first-of-type button:nth-child(n+4) { grid-column: span 3; }
+      .container > section.card:first-of-type .button-row:nth-of-type(2) .btn { flex: 1 1 120px; }
+      .container > section.card:first-of-type .button-row:nth-of-type(3) .btn-secondary { flex: 1 1 100%; }
+      .card { padding: 22px 19px; border-radius: 15px; }
+      .btn, .btn-secondary { min-height: 48px; }
+      .grid-2, .mini-grid, .accordion { grid-template-columns: minmax(0,1fr); }
+      .grid-2 { gap: 16px; }
+      .grid-2 > div + div { border-left: 0; border-top: 1px solid var(--border); padding: 16px 0 0; }
+      .audio-guide-header { align-items: flex-start; gap: 11px; }
+      .audio-guide-icon { width: 39px; height: 39px; font-size: 19px; }
+      .audio-guide-title { font-size: 26px; }
+      details.accordion-item summary { min-height: 66px; padding: 15px 17px; font-size: 20px; }
+      .details-content { padding: 16px 17px 19px; }
+      .climate-card { padding: 0; }
+      .climate-card > summary { padding: 16px 17px; gap: 11px; }
+      .climate-icon { font-size: 20px; padding: 6px; }
+      .climate-head strong { font-size: 22px; }
+      .climate-content { padding: 0 15px 17px; }
+      .ecosystem-card { padding: 27px 20px; }
+    }
+    @media (max-width: 360px) {
+      .container { padding-left: 8px; padding-right: 8px; }
+      .hero-image { height: 205px; }
+      .container > section.card:first-of-type { padding: 26px 17px; }
+      .container > section.card:first-of-type .button-row:first-of-type button { flex-basis: 65px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  
+    /* V2: boutique guest-guide refinement and editorial local discovery. */
+    .container { padding-top: 20px; gap: 20px 0; }
+    .site-header {
+      grid-column:1/-1; grid-row:1; display:flex; align-items:center;
+      justify-content:space-between; gap:16px; padding: 2px 0 4px;
+    }
+    .site-brand { display:inline-flex; flex-direction:column; color:var(--accent); text-decoration:none; line-height:1.04; }
+    .site-brand:hover { text-decoration:none; }
+    .site-brand strong { font:400 25px/1.12 var(--serif); letter-spacing:-.04em; }
+    .site-brand small { font-size:10px; text-transform:uppercase; letter-spacing:.14em; color:var(--gold-dark); font-weight:700; margin-top:5px; }
+    .site-nav { display:flex; align-items:center; gap:22px; }
+    .site-nav > a { font-size:13px; font-weight:650; color:var(--accent); }
+    .language-menu {
+      appearance:none; border:1px solid #d5cdbf; background:#fffdf8;
+      border-radius:999px; padding:11px 33px 11px 16px; line-height:1.2;
+      min-height:44px; font:650 13px var(--sans); color:var(--accent); cursor:pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23243d4c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size:10px 7px; background-repeat:no-repeat; background-position:right 13px center;
+      max-width:142px;
+    }
+    .language-menu:focus-visible { outline:3px solid #ad8b54; outline-offset:3px; }
+    .hero-image { grid-row:2; min-height:420px; }
+    .container > section.card:first-of-type { grid-row:2; padding-top:39px; padding-bottom:39px; }
+    .container > section.card:first-of-type h1 { font-size:clamp(34px,4vw,54px); max-width:100%; text-wrap:balance; }
+    .container > section.card:first-of-type .button-row.primary-actions,
+    .container > section.card:first-of-type .button-row.resource-actions {
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .container > section.card:first-of-type .primary-actions { margin-top:24px; }
+    .container > section.card:first-of-type .primary-actions .btn { flex:1 1 125px; color:#203743; background:var(--gold); border-color:var(--gold); }
+    .container > section.card:first-of-type .primary-actions .btn:hover { background:#e8d4b0; }
+    .container > section.card:first-of-type .resource-actions .btn-secondary {
+      flex:1 1 115px; background:transparent; color:#fffdf8;
+      border-color:#69818b; font-size:13px; padding:10px 12px;
+    }
+    .container > section.card:first-of-type .resource-actions .btn-secondary:hover { background:#385767; }
+    #transferCard h2 { font-size:clamp(25px,2.7vw,34px); }
+    #transferCard { border-left:1px solid var(--border); border-top:3px solid #b19666; }
+    .climate-card { border-left:1px solid #b4c6ca; border-top:2px solid #527780; }
+    .climate-card > summary { gap:12px; }
+    .climate-head strong { font-size:25px; }
+    .climate-icon, .audio-guide-icon {
+      display:none;
+    }
+    .audio-guide-header { margin-bottom:8px; }
+    .audio-guide-card {
+      background:linear-gradient(110deg,rgba(255,253,248,.98) 20%,rgba(255,253,248,.94) 55%,rgba(255,253,248,.72)),url("./modena-audio-bg.png") center/cover no-repeat;
+    }
+    .emergency-card { padding:20px 28px; }
+    .emergency-card h2 { font:650 14px/1.3 var(--sans); margin:0 0 10px; }
+    .emergency-card ul { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 18px; padding:0; }
+    .emergency-card li { margin:0; padding:7px 0; font-size:14px; }
+    .territory { grid-column:1/-1; padding-top:32px; }
+    .territory h2 { margin:0 0 18px; font-size:clamp(30px,3vw,39px); }
+    .territory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .feature {
+      display:flex; flex-direction:column; min-height:360px; overflow:hidden;
+      border-radius:var(--radius); text-decoration:none; box-shadow:var(--shadow);
+      position:relative; isolation:isolate; justify-content:flex-end; padding:26px;
+      color:#fffdf8; background-color:#243d4c; border:1px solid #c9c4b8;
+      background-position:center; background-size:cover;
+    }
+    .feature:hover { text-decoration:none; }
+    .feature::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(18,34,41,.04) 0%,rgba(18,33,40,.28) 32%,rgba(18,33,40,.90) 79%,rgba(18,33,40,.96) 100%); }
+    .feature:hover::before { background:linear-gradient(180deg,rgba(18,34,41,.04) 0%,rgba(18,33,40,.32) 28%,rgba(18,33,40,.94) 75%,rgba(18,33,40,.98) 100%); }
+    .feature-city { background-image:url("./modena-audio-bg.png"); }
+    .feature-motor { background-image:url("./motor-valley-illustration.png"); background-position:center 45%; }
+    .feature h3 { font:400 clamp(29px,3vw,39px)/1.15 var(--serif); color:#fffdf8; margin:0 0 9px; letter-spacing:-.025em; }
+    .feature p { color:#f1ece2; font-size:15px; line-height:1.6; margin:0 0 16px; max-width:48ch; }
+    .feature .feature-link { color:#f0d7aa; font-size:14px; font-weight:650; display:flex; gap:9px; align-items:center; }
+    .feature .feature-link::after { content:"→"; }
+    .feature .feature-label { color:#f0d7aa; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin:0 0 10px; }
+    .feature .image-note { position:absolute; top:14px; right:14px; padding:3px 8px; font-size:10px; line-height:1.4; background:rgba(21,30,34,.72); color:#fffdf8; border-radius:5px; }
+    .cta-card { text-align:left; display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,300px); gap:5px 25px; align-items:center; }
+    .cta-card h2 { grid-column:1; margin:0; }
+    .cta-card .cta-text { grid-column:1; margin:0; }
+    .cta-card .button-row { grid-column:2; grid-row:1 / span 2; margin:0; }
+    .cta-card .button-row .btn { flex:1; }
+    .ecosystem-card { padding:39px 34px; }
+    @media(max-width:880px){
+      .site-nav{gap:14px;}
+      .hero-image{min-height:400px;}
+      .container > section.card:first-of-type h1 { max-width:100%; }
+      .territory-grid{gap:14px;}
+      .feature{min-height:330px;padding:22px;}
+      .cta-card{grid-template-columns:1fr;gap:8px;}
+      .cta-card .button-row{grid-column:1;grid-row:auto;margin-top:8px;}
+    }
+    @media(max-width:700px){
+      .container{padding-top:12px;gap:14px;}
+      .site-header{gap:8px;padding:2px 0 4px;}
+      .site-brand strong{font-size:20px;}
+      .site-brand small{font-size:9px;letter-spacing:.11em;}
+      .site-nav a{display:none;}
+      .site-nav{gap:0;}
+      .language-menu{min-height:44px;max-width:126px;padding-left:12px;font-size:12px;}
+      .hero-image{grid-row:2;height:220px;min-height:0;}
+      .container > section.card:first-of-type{grid-row:3;padding:27px 20px;}
+      .container > section.card:first-of-type h1{font-size:clamp(33px,8.4vw,44px);max-width:100%;}
+      .container > section.card:first-of-type .resource-actions .btn-secondary{flex:1 1 100%;min-height:44px;}
+      .container > section.card:first-of-type .primary-actions{margin-top:16px;}
+      .climate-head strong{font-size:22px;}
+      .emergency-card{padding:18px 19px;}
+      .emergency-card ul{grid-template-columns:1fr;gap:0;}
+      .emergency-card li{padding:5px 0;}
+      .territory{padding-top:17px;}
+      .territory h2{margin-bottom:13px;}
+      .territory-grid{grid-template-columns:1fr;gap:14px;}
+      .feature{min-height:310px;padding:22px;}
+      .feature h3{font-size:32px;}
+      .cta-card{padding:22px 19px;}
+      .cta-card h2{font-size:28px;}
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="container" id="top">
+    <header class="site-header">
+      <a class="site-brand" href="#top"><strong>Corso Adriano 13</strong><small>F.G.A. House Solutions</small></a>
+      <nav class="site-nav" aria-label="Navigazione">
+        <a id="navStay" href="#stay">Il soggiorno</a>
+        <a id="navTerritory" href="#territory">Il territorio</a>
+        <a href="#fga">FGA</a>
+        <select class="language-menu" id="languageMenu" aria-label="Lingua" onchange="setLanguage(this.value)">
+          <option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option>
+        </select>
+      </nav>
+    </header>
     <div class="hero-image"></div>
 
-    <section class="card">
+    <section class="card" id="stay">
       <h1>Apartment Corso Adriano 13</h1>
       <p class="subtitle" id="subtitle">Guida Ospiti / Guest Guide</p>
       <p class="intro-text" id="introText">Tutte le informazioni utili per un soggiorno semplice e senza pensieri.</p>
 
-      <div class="button-row">
-        <button class="btn-secondary" onclick="setLanguage('it')">Italiano</button>
-        <button class="btn-secondary" onclick="setLanguage('en')">English</button>
-        <button class="btn-secondary" onclick="setLanguage('fr')">Français</button>
-        <button class="btn-secondary" onclick="setLanguage('es')">Español</button>
-        <button class="btn-secondary" onclick="setLanguage('de')">Deutsch</button>
-      </div>
-
-      <div class="button-row">
+      <div class="button-row primary-actions">
         <a class="btn" href="https://maps.google.com/?q=Corso+Adriano+13,+Modena" target="_blank" id="mapsButton">📍 Google Maps</a>
         <a class="btn" href="https://wa.me/393290624796?text=Buongiorno%2C%20sono%20un%20ospite%20di%20Apartment%20Corso%20Adriano%2013" target="_blank" id="waButton">💬 WhatsApp</a>
       </div>
 
-      <div class="button-row">
+      <div class="button-row resource-actions">
         <a class="btn-secondary" href="./house-rules-it.pdf" target="_blank" id="rulesPdfButton">📄 Regole complete</a>
         <a class="btn-secondary" href="./arrival-info-it.pdf" target="_blank" id="infoPdfButton">📘 Istruzioni dettagliate</a>
-        <a class="btn-secondary" href="./what-to-do.pdf" target="_blank" id="whatToDoButton">🗺️ Cosa fare in zona</a>
+        <a class="btn-secondary" href="./local-guide.html?lang=it" id="whatToDoButton">🗺️ Cosa fare in zona</a>
       </div>
     </section>
 
@@ -466,9 +885,23 @@
       </div>
     </section>
 
+    <section class="card audio-guide-card">
+      <div class="audio-guide-header">
+        <div class="audio-guide-icon" aria-hidden="true">🎧</div>
+        <div>
+          <h2 class="audio-guide-title" id="audioGuideTitle">Scopri Modena in pochi minuti</h2>
+          <p class="audio-guide-text" id="audioGuideText">Una breve guida audio per conoscere il centro storico, il sito UNESCO, i sapori locali, la Motor Valley e alcuni luoghi simbolo della città.</p>
+        </div>
+      </div>
+      <div class="audio-guide-player-label" id="audioGuideButton">Ascolta in italiano</div>
+      <audio class="audio-guide-player" id="audioGuidePlayer" controls preload="metadata" src="./GuidaAudio-ita.m4a">
+        Il tuo browser non supporta la riproduzione audio.
+      </audio>
+      <p class="audio-guide-note" id="audioGuideNote">Verifica sempre orari, aperture e prenotazioni sui siti ufficiali.</p>
+    </section>
+
     <details class="card climate-card" id="climateCard">
       <summary>
-        <span class="climate-icon" aria-hidden="true">🔥❄️</span>
         <span class="climate-head"><strong id="climateTitle">Riscaldamento e aria condizionata</strong><small id="climateSubtitle">Apri le istruzioni per INVERNO / ESTATE e temperatura</small></span>
         <span class="climate-chevron" aria-hidden="true">⌄</span>
       </summary>
@@ -505,21 +938,6 @@
         <p class="climate-tip" id="climateHelp">Se non compare la fiammella in inverno nonostante la stanza sia più fredda della temperatura impostata, verificare nuovamente INVERNO nel menu PROG. In caso di difficoltà, inviare una foto del display all'host su WhatsApp.</p>
       </div>
     </details>
-
-    <section class="card audio-guide-card">
-      <div class="audio-guide-header">
-        <div class="audio-guide-icon" aria-hidden="true">🎧</div>
-        <div>
-          <h2 class="audio-guide-title" id="audioGuideTitle">Scopri Modena in pochi minuti</h2>
-          <p class="audio-guide-text" id="audioGuideText">Una breve guida audio per conoscere il centro storico, il sito UNESCO, i sapori locali, la Motor Valley e alcuni luoghi simbolo della città.</p>
-        </div>
-      </div>
-      <div class="audio-guide-player-label" id="audioGuideButton">Ascolta in italiano</div>
-      <audio class="audio-guide-player" id="audioGuidePlayer" controls preload="metadata" src="./GuidaAudio-ita.m4a">
-        Il tuo browser non supporta la riproduzione audio.
-      </audio>
-      <p class="audio-guide-note" id="audioGuideNote">Verifica sempre orari, aperture e prenotazioni sui siti ufficiali.</p>
-    </section>
 
     <section class="card">
       <div class="grid-2">
@@ -611,41 +1029,30 @@
           </div>
         </details>
 
-        <details class="accordion-item">
-          <summary id="suggestionsTitle">🍝 Suggerimenti in zona</summary>
-          <div class="details-content">
-            <div class="mini-grid">
-              <div class="mini-card">
-                <h3 id="marketTitle">🛍️ Mercato</h3>
-                <ul class="list" id="marketList"></ul>
-              </div>
-
-              <div class="mini-card">
-                <h3 id="restaurantsTitle">🍽️ Ristoranti</h3>
-                <ul class="list" id="restaurantsList"></ul>
-              </div>
-
-              <div class="mini-card">
-                <h3 id="barsTitle">🍷 Bar / Aperitivo</h3>
-                <ul class="list" id="barsList"></ul>
-              </div>
-
-              <div class="mini-card">
-                <h3 id="emergencyTitle">🚑 Numeri utili</h3>
-                <ul class="list" id="emergencyList"></ul>
-              </div>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
 
-    <section class="card ecosystem-card">
-      <div class="ecosystem-kicker" id="ecosystemKicker">FGA House Solutions</div>
-      <h2 class="ecosystem-title" id="ecosystemTitle">Scopri l’Ecosistema FGA</h2>
-      <p class="ecosystem-text" id="ecosystemText">Esperienze diverse, un unico stile di accoglienza. Se stai già pensando al tuo prossimo viaggio, puoi esplorare le altre strutture FGA attualmente disponibili.</p>
-      <div class="button-row">
-        <a class="btn-secondary" href="https://ecosistema-fga.fgahousesolutions.workers.dev/#structures" target="_blank" rel="noopener noreferrer" id="ecosystemButton">Scopri il tuo prossimo soggiorno</a>
+    <section class="card emergency-card">
+      <h2 id="emergencyTitle">Numeri utili</h2>
+      <ul class="list" id="emergencyList"></ul>
+    </section>
+
+    <section class="territory" id="territory">
+      <h2 id="territoryTitle">Il territorio</h2>
+      <div class="territory-grid">
+        <a class="feature feature-city" id="localGuideLink" href="./local-guide.html?lang=it">
+          <span class="feature-label" id="localKicker">Scopri la città</span>
+          <h3 id="localTitle">Modena, da vivere.</h3>
+          <p id="localText">Una selezione di luoghi, ristoranti e indirizzi per vivere Modena.</p>
+          <span class="feature-link" id="localCta">Esplora il territorio</span>
+        </a>
+        <a class="feature feature-motor" id="motorGuideLink" href="https://transfer.fgahousesolutions.it/motor-valley?lang=it" target="_blank" rel="noopener noreferrer">
+          <span class="image-note" id="motorImageNote">Immagine evocativa</span>
+          <span class="feature-label">Motor Valley</span>
+          <h3 id="motorTitle">La terra dei motori.</h3>
+          <p id="motorText">Cinque musei, un itinerario su misura e la possibilità di organizzare il trasporto privato.</p>
+          <span class="feature-link" id="motorCta">Organizza il tuo tour</span>
+        </a>
       </div>
     </section>
 
@@ -654,6 +1061,15 @@
       <p class="cta-text" id="discoverText">Per eventi, mostre, musei e itinerari aggiornati, consulta il portale turistico ufficiale Visit Modena.</p>
       <div class="button-row">
         <a class="btn" href="https://www.visitmodena.it/" target="_blank" rel="noopener noreferrer" id="discoverButton">🌐 Vai agli eventi su Visit Modena</a>
+      </div>
+    </section>
+
+    <section class="card ecosystem-card" id="fga">
+      <div class="ecosystem-kicker" id="ecosystemKicker">FGA House Solutions</div>
+      <h2 class="ecosystem-title" id="ecosystemTitle">Scopri l’Ecosistema FGA</h2>
+      <p class="ecosystem-text" id="ecosystemText">Esperienze diverse, un unico stile di accoglienza. Se stai già pensando al tuo prossimo viaggio, puoi esplorare le altre strutture FGA attualmente disponibili.</p>
+      <div class="button-row">
+        <a class="btn-secondary" href="https://ecosistema-fga.fgahousesolutions.workers.dev/#structures" target="_blank" rel="noopener noreferrer" id="ecosystemButton">Scopri il tuo prossimo soggiorno</a>
       </div>
     </section>
 
@@ -1296,10 +1712,6 @@
       document.getElementById("parking1").textContent = t.parking1;
       document.getElementById("parking2").textContent = t.parking2;
       document.getElementById("parkingNote").textContent = t.parkingNote;
-      document.getElementById("suggestionsTitle").textContent = t.suggestionsTitle;
-      document.getElementById("marketTitle").textContent = t.marketTitle;
-      document.getElementById("restaurantsTitle").textContent = t.restaurantsTitle;
-      document.getElementById("barsTitle").textContent = t.barsTitle;
       document.getElementById("emergencyTitle").textContent = t.emergencyTitle;
       document.getElementById("discoverTitle").textContent = t.discoverTitle;
       document.getElementById("discoverText").textContent = t.discoverText;
@@ -1313,9 +1725,6 @@
       renderList("rulesList", t.rulesList);
       renderList("trashList", t.trashList);
       renderList("checkoutList", t.checkoutList);
-      renderList("marketList", t.marketList);
-      renderList("restaurantsList", t.restaurantsList);
-      renderList("barsList", t.barsList);
       renderList("emergencyList", t.emergencyList);
 
       const wa = document.getElementById("waButton");
@@ -1359,7 +1768,39 @@
       }
     }
 
-    setLanguage("it");
+    const boutiqueCopy = {
+      it:["Lingua","Il soggiorno","Il territorio","Scopri la città","Modena, da vivere.","Una selezione di luoghi, ristoranti e indirizzi per vivere Modena.","Esplora il territorio","La terra dei motori.","Cinque musei, un itinerario su misura e la possibilità di organizzare il trasporto privato.","Organizza il tuo tour","Immagine evocativa"],
+      en:["Language","Your stay","Explore the area","Discover the city","Experience Modena.","A selection of places, restaurants and addresses to experience Modena.","Explore the area","The land of motors.","Five museums, a tailored itinerary and the option of arranging private transport.","Plan your tour","Illustrative image"],
+      fr:["Langue","Votre séjour","Découvrir la région","Découvrir la ville","Modène, à vivre.","Une sélection de lieux, restaurants et adresses pour découvrir Modène.","Découvrir la région","La terre des moteurs.","Cinq musées, un itinéraire sur mesure et la possibilité d’organiser un transport privé.","Organisez votre circuit","Image d’illustration"],
+      es:["Idioma","Tu estancia","Descubre la zona","Descubre la ciudad","Módena, para vivirla.","Una selección de lugares, restaurantes y direcciones para descubrir Módena.","Descubre la zona","La tierra del motor.","Cinco museos, un itinerario a medida y la posibilidad de organizar transporte privado.","Organiza tu recorrido","Imagen ilustrativa"],
+      de:["Sprache","Dein Aufenthalt","Die Region entdecken","Die Stadt entdecken","Modena erleben.","Eine Auswahl von Orten, Restaurants und Adressen, um Modena zu erleben.","Die Region entdecken","Das Land der Motoren.","Fünf Museen, eine individuelle Route und die Möglichkeit, einen privaten Transfer zu organisieren.","Plane deine Tour","Symbolbild"]
+    };
+    const legacySetLanguage = setLanguage;
+    function removeDecorativeEmoji(node) {
+      const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while(w.nextNode()) texts.push(w.currentNode);
+      for(const text of texts) text.nodeValue = text.nodeValue.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "");
+    }
+    setLanguage = function(lang) {
+      lang = Object.hasOwn(boutiqueCopy,lang) ? lang : "it";
+      legacySetLanguage(lang);
+      const c = boutiqueCopy[lang];
+      const ids=["navStay","navTerritory","localKicker","localTitle","localText","localCta","motorTitle","motorText","motorCta","motorImageNote"];
+      ids.forEach((id,i)=>document.getElementById(id).textContent=c[i+1]);
+      document.getElementById("territoryTitle").textContent=c[2];
+      const select=document.getElementById("languageMenu");
+      select.value=lang; select.setAttribute("aria-label",c[0]);
+      const localHref="./local-guide.html?lang="+lang;
+      for(const id of ["whatToDoButton","localGuideLink"]) document.getElementById(id).href=localHref;
+      document.getElementById("whatToDoButton").removeAttribute("target");
+      document.getElementById("motorGuideLink").href="https://transfer.fgahousesolutions.it/motor-valley?lang="+lang;
+      const cleanIds=["mapsButton","waButton","rulesPdfButton","infoPdfButton","whatToDoButton","transferTitle","addressLabel","checkinLabel","checkoutLabel","wifiLabel","hostLabel","taxiLabel","accessTitle","rulesTitle","trashTitle","checkoutTitle","parkingTitle","emergencyTitle","discoverTitle","discoverButton"];
+      cleanIds.forEach(id=>removeDecorativeEmoji(document.getElementById(id)));
+      removeDecorativeEmoji(document.getElementById("climateCard"));
+    };
+    const requestedLanguage = new URLSearchParams(location.search).get("lang");
+    setLanguage(requestedLanguage || "it");
   </script>
 </body>
 </html>
